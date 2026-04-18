@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>甜點禮物所 Sweetie Moment｜高質感手工甜點禮盒，彌月・節慶・送禮首選</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+TC:wght@200;300;400&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --cream-deep: #F3EDE3;
+    --gold: #C9A96E;
+    --gold-light: #DFC08A;
+    --gold-pale: #F0E2C8;
+    --mocha: #7A6552;
+    --mocha-light: #A08C7B;
+    --dusty-rose: #C9A9A6;
+    --rose-pale: #EDD9D7;
+    --dark-warm: #3D2E24;
+    --text-main: #4A3728;
+    --text-light: #8A7567;
+    --white: #FFFFFF;
+    --spacing-unit: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-main);
+    font-family: 'Noto Sans TC', 'Noto Serif TC', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    transition: background 0.6s ease, padding 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(250, 247, 242, 0.96);
+    backdrop-filter: blur(8px);
+    padding: 14px 60px;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  }
+  .nav-logo {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  }
+  .nav-logo-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--text-main);
+  }
+  .nav-logo-zh {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--mocha-light);
+  }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--text-main);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; right: 50%;
+    height: 1px;
+    background: var(--gold);
+    transition: left 0.3s ease, right 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { left: 0; right: 0; }
+  .nav-cta {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 8px 20px;
+    text-decoration: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--white); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-text-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+    animation: fadeInLeft 1.2s ease forwards;
+  }
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeInUp 0.8s 0.3s ease forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 30px; height: 1px;
+    background: var(--gold);
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 200;
+    line-height: 1.6;
+    color: var(--text-main);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeInUp 0.8s 0.5s ease forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2em;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 0.9rem;
+    color: var(--mocha-light);
+    line-height: 2;
+    max-width: 400px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeInUp 0.8s 0.7s ease forwards;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeInUp 0.8s 0.9s ease forwards;
+  }
+  .btn-primary {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    background: var(--gold);
+    border: none;
+    padding: 14px 32px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--mocha); transform: translateY(-2px); }
+  .btn-ghost {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--text-main);
+    background: transparent;
+    border: 1px solid rgba(74, 55, 40, 0.3);
+    padding: 14px 32px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-decor-line {
+    position: absolute;
+    left: 80px; bottom: 100px;
+    width: 1px; height: 80px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    opacity: 0;
+    animation: fadeIn 1s 1.2s ease forwards;
+  }
+  .hero-image-side {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image-side::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--cream) 0%, transparent 30%);
+    z-index: 1;
+  }
+  .hero-bg {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+    animation: slowZoom 8s ease forwards;
+  }
+  /* Placeholder visual for hero image */
+  .hero-visual-placeholder {
+    width: 100%; height: 100%;
+    background: 
+      radial-gradient(ellipse at 30% 40%, rgba(240, 226, 200, 0.8) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 70%, rgba(237, 217, 215, 0.6) 0%, transparent 50%),
+      linear-gradient(135deg, #F3EDE3 0%, #EDD9D7 40%, #F0E2C8 80%, #FAF7F2 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: scale(1.05);
+    animation: slowZoom 8s ease forwards;
+  }
+  /* Decorative pastry illustration */
+  .hero-pastry-art {
+    width: 320px; height: 320px;
+    position: relative;
+  }
+  .pastry-circle {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .pastry-box {
+    position: absolute;
+    width: 200px; height: 160px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+    border: 1.5px solid var(--gold-light);
+    box-shadow: 0 20px 60px rgba(122, 101, 82, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pastry-ribbon-h {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1.5px;
+    background: var(--gold);
+    transform: translateY(-50%);
+  }
+  .pastry-ribbon-v {
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 1.5px;
+    background: var(--gold);
+    transform: translateX(-50%);
+  }
+  .pastry-bow {
+    position: absolute;
+    top: -18px; left: 50%;
+    transform: translateX(-50%);
+    width: 36px; height: 24px;
+  }
+  .bow-left, .bow-right {
+    position: absolute;
+    width: 16px; height: 12px;
+    border-radius: 50% 0 50% 0;
+    background: var(--gold);
+    top: 0;
+  }
+  .bow-left { left: 0; transform: rotate(-20deg); }
+  .bow-right { right: 0; transform: rotate(20deg) scaleX(-1); }
+  .bow-center {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: 4px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .hero-en-title {
+    position: absolute;
+    bottom: 60px; right: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--mocha-light);
+    writing-mode: vertical-lr;
+    opacity: 0.6;
+  }
+  /* Floating petals */
+  .petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.4;
+  }
+
+  @keyframes slowZoom { from { transform: scale(1.05); } to { transform: scale(1); } }
+  @keyframes fadeInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  /* ─── MARQUEE ─── */
+  .marquee-band {
+    background: var(--gold);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex;
+    gap: 48px;
+    animation: marqueeScroll 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .marquee-dot {
+    width: 4px; height: 4px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+  }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { padding: 100px 80px; }
+  .section-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-align: center;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 200;
+    text-align: center;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 0.88rem;
+    color: var(--mocha-light);
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto 64px;
+    line-height: 2;
+  }
+  .gold-divider {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+  }
+
+  /* ─── BRAND VALUES ─── */
+  .brand-values {
+    background: var(--dark-warm);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .brand-values-text {
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .brand-values-text .section-eyebrow { text-align: left; }
+  .brand-values-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-weight: 200;
+    color: var(--cream);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .brand-values-desc {
+    font-size: 0.88rem;
+    color: rgba(250, 247, 242, 0.6);
+    line-height: 2.2;
+    margin-bottom: 48px;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .value-icon {
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--gold);
+  }
+  .value-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.8rem;
+    color: rgba(250, 247, 242, 0.75);
+    line-height: 1.8;
+  }
+  .brand-values-visual {
+    position: relative;
+    background: 
+      radial-gradient(ellipse at 50% 30%, rgba(201, 169, 110, 0.15) 0%, transparent 60%),
+      linear-gradient(135deg, #2A1F17 0%, #3D2E24 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    overflow: hidden;
+  }
+  .brand-visual-frame {
+    width: 280px; height: 360px;
+    border: 1px solid rgba(201, 169, 110, 0.4);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-visual-frame::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(201, 169, 110, 0.15);
+  }
+  .brand-visual-inner {
+    text-align: center;
+    padding: 32px;
+  }
+  .brand-visual-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+  .brand-visual-zh {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: rgba(201, 169, 110, 0.6);
+  }
+  .brand-visual-decor {
+    width: 30px; height: 1px;
+    background: var(--gold);
+    margin: 16px auto;
+    opacity: 0.5;
+  }
+
+  /* ─── CATEGORIES ─── */
+  .categories { background: var(--cream); }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+  .category-card {
+    background: var(--white);
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border: 1px solid transparent;
+  }
+  .category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(122, 101, 82, 0.12);
+    border-color: var(--gold-pale);
+  }
+  .category-card:hover .category-overlay { opacity: 1; }
+  .category-card:hover .category-img-wrap { transform: scale(1.06); }
+  .category-img-wrap {
+    width: 100%;
+    padding-top: 120%;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s ease;
+  }
+  .category-visual {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+  }
+  /* Category color themes */
+  .cat-1 { background: linear-gradient(135deg, #F3EDE3, #EDD9D7); }
+  .cat-2 { background: linear-gradient(135deg, #F0E2C8, #FAF7F2); }
+  .cat-3 { background: linear-gradient(135deg, #EDD9D7, #F3EDE3); }
+  .cat-4 { background: linear-gradient(135deg, #F5F0E8, #EDE0D0); }
+  .cat-5 { background: linear-gradient(135deg, #EFE5D5, #F0E2C8); }
+  .category-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(201, 169, 110, 0.08);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .category-info {
+    padding: 20px 16px 24px;
+    text-align: center;
+  }
+  .category-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-main);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .category-desc {
+    font-size: 0.72rem;
+    color: var(--mocha-light);
+    line-height: 1.7;
+  }
+  .category-arrow {
+    display: block;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-top: 12px;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .category-card:hover .category-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ─── MIYUE FEATURE ─── */
+  .miyue-section {
+    background: var(--cream-deep);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .miyue-visual {
+    position: relative;
+    min-height: 600px;
+    background: 
+      radial-gradient(ellipse at 40% 50%, rgba(237, 217, 215, 0.8) 0%, transparent 60%),
+      linear-gradient(135deg, #F0E2C8, #EDD9D7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .miyue-badge {
+    position: absolute;
+    top: 40px; right: 40px;
+    width: 80px; height: 80px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(250, 247, 242, 0.9);
+    animation: float 3s ease-in-out infinite;
+  }
+  .miyue-badge-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1.6;
+  }
+  /* Large decorative gift box illustration */
+  .gift-box-large {
+    width: 260px; height: 240px;
+    position: relative;
+  }
+  .gift-lid {
+    width: 260px; height: 70px;
+    background: var(--white);
+    border: 1.5px solid var(--gold);
+    position: absolute;
+    top: 0;
+    box-shadow: 0 8px 30px rgba(122, 101, 82, 0.1);
+  }
+  .gift-body {
+    width: 240px; height: 180px;
+    background: var(--white);
+    border: 1.5px solid var(--gold-light);
+    position: absolute;
+    top: 64px; left: 10px;
+    box-shadow: 0 16px 40px rgba(122, 101, 82, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gift-ribbon-h {
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: var(--gold);
+    transform: translateY(-50%);
+  }
+  .gift-ribbon-v {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1.5px;
+    background: var(--gold);
+    transform: translateX(-50%);
+  }
+  .gift-bow-large {
+    position: absolute;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .madeleines-row {
+    display: flex; gap: 8px;
+  }
+  .madeleine {
+    width: 36px; height: 30px;
+    border-radius: 50% 50% 40% 40%;
+    background: linear-gradient(135deg, #F5DEB3, #DEB887);
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.5);
+    position: relative;
+  }
+  .madeleine::after {
+    content: '';
+    position: absolute;
+    top: 30%; left: 50%;
+    transform: translateX(-50%);
+    width: 60%; height: 1px;
+    background: rgba(180, 140, 90, 0.4);
+    border-radius: 50%;
+  }
+
+  .miyue-content {
+    padding: 80px 80px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .miyue-content .section-eyebrow { text-align: left; }
+  .miyue-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    font-weight: 200;
+    color: var(--text-main);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .miyue-desc {
+    font-size: 0.88rem;
+    color: var(--mocha-light);
+    line-height: 2.2;
+    margin-bottom: 36px;
+  }
+  .miyue-features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .miyue-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: var(--white);
+    border-left: 2px solid var(--gold);
+    transition: transform 0.3s ease;
+  }
+  .miyue-feature:hover { transform: translateX(4px); }
+  .miyue-feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .miyue-feature-text {
+    flex: 1;
+  }
+  .miyue-feature-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+  .miyue-feature-desc {
+    font-size: 0.75rem;
+    color: var(--mocha-light);
+    line-height: 1.7;
+  }
+  .miyue-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* ─── PRODUCTS ─── */
+  .products-section { background: var(--white); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    cursor: pointer;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover { transform: translateY(-6px); }
+  .product-card:hover .product-cta-reveal { opacity: 1; transform: translateY(0); }
+  .product-card:hover .product-img-bg { transform: scale(1.06); }
+  .product-img-wrap {
+    width: 100%;
+    padding-top: 100%;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .product-img-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.6s ease;
+    font-size: 3rem;
+  }
+  .prod-bg-1 { background: linear-gradient(135deg, #FAF7F2, #F3EDE3); }
+  .prod-bg-2 { background: linear-gradient(135deg, #F5F0E8, #EDE0D0); }
+  .prod-bg-3 { background: linear-gradient(135deg, #EDD9D7, #F3EDE3); }
+  .prod-bg-4 { background: linear-gradient(135deg, #F0E2C8, #FAF7F2); }
+  .product-cta-reveal {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(201, 169, 110, 0.92);
+    color: var(--white);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-align: center;
+    padding: 12px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .product-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--dusty-rose);
+    border: 1px solid var(--dusty-rose);
+    padding: 2px 8px;
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+  .product-desc {
+    font-size: 0.75rem;
+    color: var(--mocha-light);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .product-price span {
+    font-size: 0.7rem;
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--mocha-light);
+    margin-left: 2px;
+  }
+
+  /* ─── CUSTOM SERVICE ─── */
+  .custom-section {
+    background: var(--cream-deep);
+    text-align: center;
+  }
+  .custom-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 56px;
+  }
+  .custom-feature {
+    padding: 40px 28px;
+    background: var(--white);
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .custom-feature:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(122, 101, 82, 0.1);
+  }
+  .custom-feature::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 40px; right: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .custom-feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .custom-feature-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    letter-spacing: 0.08em;
+  }
+  .custom-feature-desc {
+    font-size: 0.78rem;
+    color: var(--mocha-light);
+    line-height: 2;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-section { background: var(--white); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .testimonial-card {
+    padding: 36px 28px;
+    border: 1px solid var(--gold-pale);
+    position: relative;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+  .testimonial-card:hover {
+    border-color: var(--gold-light);
+    transform: translateY(-4px);
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--gold-pale);
+    line-height: 0.5;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .testimonial-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--text-main);
+    line-height: 2;
+    margin-bottom: 24px;
+  }
+  .testimonial-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gold-pale);
+  }
+  .testimonial-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--rose-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: var(--dusty-rose);
+    font-family: 'Noto Serif TC', serif;
+    flex-shrink: 0;
+  }
+  .testimonial-name {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--text-main);
+    margin-bottom: 2px;
+  }
+  .testimonial-occasion {
+    font-size: 0.68rem;
+    color: var(--mocha-light);
+    letter-spacing: 0.08em;
+  }
+  .testimonial-stars {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+  }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    background: var(--dark-warm);
+    padding: 100px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    top: 40px; left: 80px;
+    right: 80px; bottom: 40px;
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    pointer-events: none;
+  }
+  .final-cta-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-light);
+    display: block;
+    margin-bottom: 20px;
+  }
+  .final-cta-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    font-weight: 200;
+    color: var(--cream);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .final-cta-subtitle {
+    font-size: 0.88rem;
+    color: rgba(250, 247, 242, 0.55);
+    line-height: 2;
+    max-width: 400px;
+    margin: 0 auto 48px;
+  }
+  .final-cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-gold {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    color: var(--dark-warm);
+    background: var(--gold);
+    border: none;
+    padding: 16px 40px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline-light {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    color: var(--cream);
+    background: transparent;
+    border: 1px solid rgba(250, 247, 242, 0.35);
+    padding: 16px 40px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+  }
+  .btn-outline-light:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #2A1F17;
+    padding: 64px 80px 36px;
+    color: rgba(250, 247, 242, 0.6);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    margin-bottom: 32px;
+  }
+  .footer-logo-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .footer-logo-zh {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--mocha-light);
+    display: block;
+    margin-bottom: 20px;
+  }
+  .footer-tagline {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.75rem;
+    line-height: 2;
+    color: rgba(250, 247, 242, 0.4);
+    margin-bottom: 24px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 12px;
+  }
+  .social-link {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201, 169, 110, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: var(--gold-light);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    font-family: 'Noto Serif TC', serif;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .social-link:hover { border-color: var(--gold); background: rgba(201, 169, 110, 0.1); }
+  .footer-col-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    color: var(--cream);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  }
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .footer-links a {
+    font-size: 0.75rem;
+    color: rgba(250, 247, 242, 0.5);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-contact-item {
+    font-size: 0.75rem;
+    line-height: 2;
+    color: rgba(250, 247, 242, 0.5);
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copyright {
+    font-size: 0.68rem;
+    color: rgba(250, 247, 242, 0.3);
+    letter-spacing: 0.08em;
+  }
+  .footer-policy-links {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-policy-links a {
+    font-size: 0.68rem;
+    color: rgba(250, 247, 242, 0.3);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+  }
+  .footer-policy-links a:hover { color: var(--gold-light); }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── FLOATING CTA ─── */
+  .floating-cta {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    z-index: 50;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+  }
+  .floating-cta.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .floating-cta-btn {
+    background: var(--gold);
+    color: var(--white);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    box-shadow: 0 8px 24px rgba(122, 101, 82, 0.25);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+  .floating-cta-btn:hover { background: var(--mocha); transform: translateY(-2px); }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .announcement-bar {
+    background: var(--rose-pale);
+    text-align: center;
+    padding: 10px 24px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--dusty-rose);
+    position: relative;
+  }
+  .announcement-bar a {
+    color: var(--mocha);
+    text-decoration: underline;
+    text-decoration-color: rgba(122, 101, 82, 0.4);
+    margin-left: 8px;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    nav { padding: 18px 32px; }
+    nav.scrolled { padding: 12px 32px; }
+    section { padding: 80px 40px; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-text-side { padding: 120px 40px 60px; }
+    .hero-image-side { display: none; }
+    .brand-values { grid-template-columns: 1fr; }
+    .brand-values-visual { min-height: 300px; }
+    .categories-grid { grid-template-columns: repeat(3, 1fr); }
+    .miyue-section { grid-template-columns: 1fr; }
+    .miyue-visual { min-height: 360px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .custom-features { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .nav-links { display: none; }
+    .brand-values-text { padding: 60px 40px; }
+    .miyue-content { padding: 60px 40px; }
+    .final-cta { padding: 80px 40px; }
+    footer { padding: 48px 40px 28px; }
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 60px 24px; }
+    .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .final-cta::before { display: none; }
+    footer { padding: 40px 24px 24px; }
+    .final-cta { padding: 60px 24px; }
+    .brand-values-text { padding: 48px 24px; }
+    .miyue-content { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  🎀 母親節限定禮盒現正預購中，預計 5/1 出貨
+  <a href="#">了解更多 →</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="nav-logo-en">Sweetie Moment</span>
+    <span class="nav-logo-zh">甜點禮物所</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">彌月專區</a></li>
+    <li><a href="#">商品總覽</a></li>
+    <li><a href="#">品牌故事</a></li>
+    <li><a href="#">客製化服務</a></li>
+    <li><a href="#">FAQ</a></li>
+  </ul>
+  <a href="#" class="nav-cta">申請彌月試吃</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-text-side">
+    <span class="hero-eyebrow">Sweetie Moment</span>
+    <h1 class="hero-title">
+      每一盒，<br>
+      都是一句<em>說不出口</em>的心意
+    </h1>
+    <p class="hero-subtitle">
+      手工甜點 · 輕奢禮盒 · 彌月首選<br>
+      為每個值得記住的時刻，準備一份剛剛好的甜。
+    </p>
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">探索禮盒系列</a>
+      <a href="#" class="btn-ghost">申請彌月試吃</a>
+    </div>
+    <div class="hero-decor-line"></div>
+  </div>
+  <div class="hero-image-side">
+    <div class="hero-visual-placeholder">
+      <div class="hero-pastry-art">
+        <!-- Decorative gift illustration -->
+        <div style="position:relative; width:280px; height:280px; margin: 0 auto;">
+          <!-- Outer circle glow -->
+          <div style="position:absolute; width:240px; height:240px; top:20px; left:20px; border-radius:50%; background:radial-gradient(ellipse, rgba(201,169,110,0.12) 0%, transparent 70%);"></div>
+          <!-- Gift box -->
+          <div style="position:absolute; top:60px; left:40px; width:200px; height:160px; background:var(--white); border:1.5px solid var(--gold-light); box-shadow: 0 20px 50px rgba(122,101,82,0.14);">
+            <div style="position:absolute; left:0; right:0; top:50%; height:1.5px; background:var(--gold); transform:translateY(-50%);"></div>
+            <div style="position:absolute; top:0; bottom:0; left:50%; width:1.5px; background:var(--gold); transform:translateX(-50%);"></div>
+            <!-- Madeleine items inside -->
+            <div style="position:absolute; top:20px; left:20px; right:20px; bottom:20px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <div style="width:30px;height:26px;border-radius:50% 50% 40% 40%;background:linear-gradient(135deg,#F5DEB3,#DEB887);box-shadow:inset 0 2px 4px rgba(255,255,255,0.5);"></div>
+              <div style="width:30px;height:26px;border-radius:50% 50% 40% 40%;background:linear-gradient(135deg,#F5DEB3,#DEB887);box-shadow:inset 0 2px 4px rgba(255,255,255,0.5);"></div>
+              <div style="width:30px;height:26px;border-radius:50% 50% 40% 40%;background:linear-gradient(135deg,#F5E8D0,#E5C89A);box-shadow:inset 0 2px 4px rgba(255,255,255,0.5);"></div>
+              <div style="width:30px;height:26px;border-radius:50% 50% 40% 40%;background:linear-gradient(135deg,#F5DEB3,#DEB887);box-shadow:inset 0 2px 4px rgba(255,255,255,0.5);"></div>
+            </div>
+          </div>
+          <!-- Lid -->
+          <div style="position:absolute; top:34px; left:32px; width:216px; height:44px; background:var(--white); border:1.5px solid var(--gold); box-shadow:0 4px 16px rgba(122,101,82,0.1);">
+          </div>
+          <!-- Bow -->
+          <div style="position:absolute; top:12px; left:50%; transform:translateX(-50%);">
+            <div style="display:flex; align-items:center; justify-content:center; position:relative; width:56px; height:32px;">
+              <div style="position:absolute; width:24px; height:18px; background:var(--gold); border-radius: 50% 0 50% 0; top:0; left:0; transform:rotate(-15deg); opacity:0.85;"></div>
+              <div style="position:absolute; width:24px; height:18px; background:var(--gold); border-radius: 0 50% 0 50%; top:0; right:0; transform:rotate(15deg); opacity:0.85;"></div>
+              <div style="position:absolute; width:12px; height:12px; background:var(--gold); border-radius:50%; top:4px; left:50%; transform:translateX(-50%);"></div>
+              <!-- Ribbon tails -->
+              <div style="position:absolute; width:2px; height:20px; background:var(--gold); top:16px; left:20px; transform:rotate(-8deg); opacity:0.6;"></div>
+              <div style="position:absolute; width:2px; height:20px; background:var(--gold); top:16px; right:20px; transform:rotate(8deg); opacity:0.6;"></div>
+            </div>
+          </div>
+          <!-- Scattered petals -->
+          <div style="position:absolute; width:16px; height:10px; background:var(--dusty-rose); border-radius:50% 0; top:20px; right:20px; opacity:0.4; transform:rotate(30deg);"></div>
+          <div style="position:absolute; width:10px; height:6px; background:var(--gold-light); border-radius:50% 0; bottom:30px; left:15px; opacity:0.35; transform:rotate(-20deg);"></div>
+          <div style="position:absolute; width:12px; height:8px; background:var(--dusty-rose); border-radius:50% 0; bottom:60px; right:10px; opacity:0.3; transform:rotate(50deg);"></div>
+          <!-- Tag card -->
+          <div style="position:absolute; bottom:15px; right:20px; width:64px; height:48px; background:var(--white); border:1px solid var(--gold-light); display:flex; align-items:center; justify-content:center; box-shadow: 0 4px 12px rgba(122,101,82,0.08);">
+            <div style="text-align:center;">
+              <div style="font-family:'Cormorant Garamond',serif; font-size:0.55rem; letter-spacing:0.15em; color:var(--gold);">For you</div>
+              <div style="width:20px;height:1px;background:var(--gold-pale);margin:4px auto;"></div>
+              <div style="font-family:'Noto Serif TC',serif; font-size:0.45rem; color:var(--mocha-light); letter-spacing:0.05em;">甜點禮物所</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="hero-en-title" style="position:relative; writing-mode:vertical-lr; font-family:'Cormorant Garamond',serif; font-size:0.65rem; letter-spacing:0.3em; color:var(--mocha-light); opacity:0.5; margin-top:24px;">Gift with Intention</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-inner">
+    <!-- First set -->
+    <span class="marquee-item">Handcrafted Sweets<span class="marquee-dot"></span></span>
+    <span class="marquee-item">法式瑪德蓮 Madeleine<span class="marquee-dot"></span></span>
+    <span class="marquee-item">彌月禮盒 Miyue Gift<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Premium Gift Boxes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">節慶禮盒 Holiday Gifts<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Custom Packaging<span class="marquee-dot"></span></span>
+    <span class="marquee-item">手工餅乾 Artisan Cookies<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sweetie Moment<span class="marquee-dot"></span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item">Handcrafted Sweets<span class="marquee-dot"></span></span>
+    <span class="marquee-item">法式瑪德蓮 Madeleine<span class="marquee-dot"></span></span>
+    <span class="marquee-item">彌月禮盒 Miyue Gift<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Premium Gift Boxes<span class="marquee-dot"></span></span>
+    <span class="marquee-item">節慶禮盒 Holiday Gifts<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Custom Packaging<span class="marquee-dot"></span></span>
+    <span class="marquee-item">手工餅乾 Artisan Cookies<span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sweetie Moment<span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- BRAND VALUES -->
+<div class="brand-values">
+  <div class="brand-values-text reveal">
+    <span class="section-eyebrow">Our Philosophy</span>
+    <h2 class="brand-values-title">每一盒，都是<br>我們親手遞給你的溫柔</h2>
+    <p class="brand-values-desc">
+      甜點禮物所誕生於一個信念：好的禮物，不只是看起來好看。<br>
+      我們相信，當你把一盒精心製作的甜點遞給一個重要的人，<br>
+      那個瞬間本身，就是禮物。
+    </p>
+    <div class="values-grid">
+      <div class="value-item reveal reveal-delay-1">
+        <div class="value-icon">手</div>
+        <div class="value-text">手作溫度<br>每一件商品親手製作</div>
+      </div>
+      <div class="value-item reveal reveal-delay-2">
+        <div class="value-icon">盒</div>
+        <div class="value-text">精緻包裝<br>從盒型到緞帶，細節即品牌</div>
+      </div>
+      <div class="value-item reveal reveal-delay-3">
+        <div class="value-icon">卡</div>
+        <div class="value-text">客製小卡<br>替你把想說的話說得更好</div>
+      </div>
+      <div class="value-item reveal reveal-delay-4">
+        <div class="value-icon">心</div>
+        <div class="value-text">儀式感服務<br>讓每次送禮都值得被記住</div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-values-visual">
+    <div class="brand-visual-frame reveal reveal-delay-2">
+      <div class="brand-visual-inner">
+        <div class="brand-visual-en">Sweetie<br>Moment</div>
+        <div class="brand-visual-decor"></div>
+        <div class="brand-visual-zh">甜點禮物所</div>
+        <div class="brand-visual-decor"></div>
+        <div style="font-family:'Noto Serif TC',serif; font-size:0.6rem; letter-spacing:0.2em; color:rgba(201,169,110,0.5); line-height:2;">
+          為每個值得記住的時刻<br>準備一份剛剛好的甜
+        </div>
+      </div>
+    </div>
+    <!-- Decorative dots -->
+    <div style="position:absolute; bottom:48px; left:48px; display:flex; gap:6px;">
+      <div style="width:4px;height:4px;background:rgba(201,169,110,0.3);border-radius:50%;"></div>
+      <div style="width:4px;height:4px;background:rgba(201,169,110,0.5);border-radius:50%;"></div>
+      <div style="width:4px;height:4px;background:rgba(201,169,110,0.3);border-radius:50%;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <span class="section-eyebrow reveal">Collections</span>
+  <h2 class="section-title reveal">找到最適合那個瞬間的甜點</h2>
+  <div class="gold-divider reveal"></div>
+  <p class="section-subtitle reveal">從彌月到日常，從法式到手工，每一款都是我們認真做好的那一盒。</p>
+  <div class="categories-grid">
+    <a href="#" class="category-card reveal reveal-delay-1">
+      <div class="category-img-wrap">
+        <div class="category-visual cat-1">🎁</div>
+        <div class="category-overlay"></div>
+      </div>
+      <div class="category-info">
+        <div class="category-name">彌月禮盒</div>
+        <div class="category-desc">為寶寶的到來，送上最溫柔的祝福</div>
+        <span class="category-arrow">探索 →</span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal reveal-delay-2">
+      <div class="category-img-wrap">
+        <div class="category-visual cat-2">🎀</div>
+        <div class="category-overlay"></div>
+      </div>
+      <div class="category-info">
+        <div class="category-name">節慶禮盒</div>
+        <div class="category-desc">生日、情人節、母親節，每個重要節日的最佳選擇</div>
+        <span class="category-arrow">探索 →</span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal reveal-delay-3">
+      <div class="category-img-wrap">
+        <div class="category-visual cat-3">🐚</div>
+        <div class="category-overlay"></div>
+      </div>
+      <div class="category-info">
+        <div class="category-name">法式瑪德蓮</div>
+        <div class="category-desc">奶油香氣、貝殼造型，法式風情的日常甜蜜</div>
+        <span class="category-arrow">探索 →</span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal reveal-delay-4">
+      <div class="category-img-wrap">
+        <div class="category-visual cat-4">🍪</div>
+        <div class="category-overlay"></div>
+      </div>
+      <div class="category-info">
+        <div class="category-name">手工餅乾</div>
+        <div class="category-desc">手作質感、細緻口感，最討喜的小禮</div>
+        <span class="category-arrow">探索 →</span>
+      </div>
+    </a>
+    <a href="#" class="category-card reveal" style="transition-delay:0.5s">
+      <div class="category-img-wrap">
+        <div class="category-visual cat-5">🎂</div>
+        <div class="category-overlay"></div>
+      </div>
+      <div class="category-info">
+        <div class="category-name">常溫蛋糕</div>
+        <div class="category-desc">無需冷藏，方便送達、細細品嚐的溫柔滋味</div>
+        <span class="category-arrow">探索 →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- MIYUE FEATURE -->
+<div class="miyue-section">
+  <div class="miyue-visual">
+    <div class="miyue-badge">
+      <span class="miyue-badge-text">媽媽手冊<br>免費試吃</span>
+    </div>
+    <!-- Decorative gift illustration -->
+    <div style="position:relative; display:flex; flex-direction:column; align-items:center; gap:16px;">
+      <div style="width:240px; height:200px; position:relative;">
+        <!-- Box body -->
+        <div style="position:absolute; top:50px; left:20px; width:200px; height:150px; background:var(--white); border:1.5px solid var(--gold); box-shadow: 0 24px 60px rgba(122,101,82,0.16);">
+          <div style="position:absolute; left:0; right:0; top:50%; height:1.5px; background:var(--gold); transform:translateY(-50%);"></div>
+          <div style="position:absolute; top:0; bottom:0; left:50%; width:1.5px; background:var(--gold); transform:translateX(-50%);"></div>
+          <div style="position:absolute; inset:16px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px;">
+            <div style="width:28px;height:24px;border-radius:50% 50% 40% 40%;background:linear-gradient(135deg,#F5DEB3,#DEB887);"></div>
+            <div style="width:28px;height:24px;border-radius:50% 50% 40% 40%;background:linear-gradient(135deg,#F5DEB3,#C8A97A);"></div>
+            <div style="width:28px;height:24px;border-radius:50% 50% 40% 40%;background:linear-gradient(135deg,#F5E8D0,#DEB887);"></div>
+            <div style="width:28px;height:24px;border-radius:50% 50% 40% 40%;background:linear-gradient(135deg,#F5DEB3,#DEB887);"></div>
+          </div>
+        </div>
+        <!-- Lid -->
+        <div style="position:absolute; top:18px; left:12px; width:216px; height:48px; background:var(--white); border:1.5px solid var(--gold); box-shadow: 0 4px 16px rgba(122,101,82,0.1);"></div>
+        <!-- Bow -->
+        <div style="position:absolute; top:0; left:50%; transform:translateX(-50%); display:flex; gap:0; align-items:center;">
+          <div style="width:22px;height:16px;background:var(--gold);border-radius:50% 0 50% 0;opacity:0.9;transform:rotate(-15deg);"></div>
+          <div style="width:10px;height:10px;background:var(--gold);border-radius:50%; margin: 0 -4px; z-index:1;"></div>
+          <div style="width:22px;height:16px;background:var(--gold);border-radius:0 50% 0 50%;opacity:0.9;transform:rotate(15deg);"></div>
+        </div>
+      </div>
+      <!-- Small card below -->
+      <div style="background:var(--white); border:1px solid var(--gold-light); padding:16px 24px; text-align:center; min-width:200px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:0.7rem; letter-spacing:0.2em; color:var(--gold); margin-bottom:6px;">With Love</div>
+        <div style="font-family:'Noto Serif TC',serif; font-size:0.62rem; color:var(--mocha-light); line-height:1.8; letter-spacing:0.05em;">恭喜迎接小寶貝的到來<br>每一口都是滿滿的祝福</div>
+      </div>
+    </div>
+  </div>
+  <div class="miyue-content">
+    <span class="section-eyebrow">Miyue Special</span>
+    <h2 class="miyue-title reveal">寶寶到來，<br>是一生中最值得<br>紀念的甜。</h2>
+    <p class="miyue-desc reveal">
+      甜點禮物所的彌月禮盒，從一開始就為了「讓親友收到會稱讚」而設計。
+      不只是好吃，而是好看、有誠意、有質感——讓媽媽放心送出，讓親友感受到這份心意的重量。
+    </p>
+    <div class="miyue-features">
+      <div class="miyue-feature reveal reveal-delay-1">
+        <div class="miyue-feature-num">01</div>
+        <div class="miyue-feature-text">
+          <div class="miyue-feature-title">精緻禮盒 · 體面送禮</div>
+          <div class="miyue-feature-desc">大理石紋禮盒、緞帶、品牌小卡，開盒即驚豔</div>
+        </div>
+      </div>
+      <div class="miyue-feature reveal reveal-delay-2">
+        <div class="miyue-feature-num">02</div>
+        <div class="miyue-feature-text">
+          <div class="miyue-feature-title">持媽媽手冊 · 免費試吃</div>
+          <div class="miyue-feature-desc">先嚐一口，確認口感與包裝品質，再做決定</div>
+        </div>
+      </div>
+      <div class="miyue-feature reveal reveal-delay-3">
+        <div class="miyue-feature-num">03</div>
+        <div class="miyue-feature-text">
+          <div class="miyue-feature-title">手寫小卡 · 客製祝福</div>
+          <div class="miyue-feature-desc">告訴我們你想說的話，我們替你寫得更動人</div>
+        </div>
+      </div>
+    </div>
+    <div class="miyue-ctas reveal">
+      <a href="#" class="btn-primary">立即申請彌月試吃</a>
+      <a href="#" class="btn-ghost">瀏覽彌月禮盒系列</a>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <span class="section-eyebrow reveal">Featured Products</span>
+  <h2 class="section-title reveal">那些最值得送出去的甜點</h2>
+  <div class="gold-divider reveal"></div>
+  <p class="section-subtitle reveal">每一款都是我們親自確認過的口感與包裝，值得你的信任。</p>
+  <div class="products-grid">
+    <a href="#" class="product-card reveal reveal-delay-1">
+      <div class="product-img-wrap">
+        <div class="product-img-bg prod-bg-1">🐚</div>
+        <div class="product-cta-reveal">查看詳細 →</div>
+      </div>
+      <span class="product-tag">人氣首選</span>
+      <div class="product-name">法式奶油瑪德蓮</div>
+      <div class="product-desc">第一口就讓人想再打開一次的那種甜，奶油香氣縈繞不散。</div>
+      <div class="product-price">NT$ 480 <span>/ 12 入禮盒</span></div>
+    </a>
+    <a href="#" class="product-card reveal reveal-delay-2">
+      <div class="product-img-wrap">
+        <div class="product-img-bg prod-bg-2">🎁</div>
+        <div class="product-cta-reveal">查看詳細 →</div>
+      </div>
+      <span class="product-tag" style="border-color:var(--gold); color:var(--gold);">彌月推薦</span>
+      <div class="product-name">經典彌月禮盒</div>
+      <div class="product-desc">讓親友打開的那一刻，感受到你用心挑選的溫度。</div>
+      <div class="product-price">NT$ 1,280 <span>/ 禮盒</span></div>
+    </a>
+    <a href="#" class="product-card reveal reveal-delay-3">
+      <div class="product-img-wrap">
+        <div class="product-img-bg prod-bg-3">🍪</div>
+        <div class="product-cta-reveal">查看詳細 →</div>
+      </div>
+      <span class="product-tag">手工限定</span>
+      <div class="product-name">手工奶油餅乾禮盒</div>
+      <div class="product-desc">酥鬆化口、奶香四溢，最討喜的小禮，也是最貼心的分享。</div>
+      <div class="product-price">NT$ 580 <span>/ 16 片禮盒</span></div>
+    </a>
+    <a href="#" class="product-card reveal reveal-delay-4">
+      <div class="product-img-wrap">
+        <div class="product-img-bg prod-bg-4">🎂</div>
+        <div class="product-cta-reveal">查看詳細 →</div>
+      </div>
+      <span class="product-tag" style="border-color:var(--dusty-rose); color:var(--dusty-rose);">節慶限定</span>
+      <div class="product-name">常溫磅蛋糕禮盒</div>
+      <div class="product-desc">不需冷藏，只需要一個好心情。無論遠近，都能完整送達這份溫柔。</div>
+      <div class="product-price">NT$ 680 <span>/ 禮盒</span></div>
+    </a>
+  </div>
+  <div style="text-align:center; margin-top:48px;">
+    <a href="#" class="btn-ghost">查看全系列商品</a>
+  </div>
+</section>
+
+<!-- CUSTOM SERVICE -->
+<section class="custom-section">
+  <span class="section-eyebrow reveal">Custom Service</span>
+  <h2 class="section-title reveal">每份禮物，<br>都可以更像你</h2>
+  <div class="gold-divider reveal"></div>
+  <p class="section-subtitle reveal">不論是一張手寫祝福小卡、一款專屬緞帶顏色，還是整盒禮盒的搭配規劃，我們都願意為你多走那一步。</p>
+  <div class="custom-features">
+    <div class="custom-feature reveal reveal-delay-1">
+      <span class="custom-feature-icon">✉️</span>
+      <div class="custom-feature-title">手寫小卡代筆</div>
+      <div class="custom-feature-desc">有些話，打字說不出那個溫度。告訴我們你想對他說的，我們替你寫在最美的那張卡上。</div>
+    </div>
+    <div class="custom-feature reveal reveal-delay-2">
+      <span class="custom-feature-icon">🎀</span>
+      <div class="custom-feature-title">緞帶 · 包裝客製</div>
+      <div class="custom-feature-desc">提供多款緞帶顏色與包裝風格選擇，也可依節慶主題搭配，打造獨一無二的禮盒。</div>
+    </div>
+    <div class="custom-feature reveal reveal-delay-3">
+      <span class="custom-feature-icon">📦</span>
+      <div class="custom-feature-title">禮盒搭配建議</div>
+      <div class="custom-feature-desc">告訴我們場合、預算與收禮人的喜好，我們幫你搭配最合適的組合，送禮不再難決定。</div>
+    </div>
+  </div>
+  <a href="#" class="btn-primary reveal">我想客製化這份禮物 →</a>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <span class="section-eyebrow reveal">Customer Stories</span>
+  <h2 class="section-title reveal">那些收到禮盒後的溫柔回應</h2>
+  <div class="gold-divider reveal"></div>
+  <p class="section-subtitle reveal" style="margin-bottom: 48px;">每一則回饋，都是我們繼續做好這件事的理由。</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal reveal-delay-1">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">
+        選了甜點禮物所的彌月禮盒，朋友收到後一直說好看又好吃。
+        那個包裝真的讓人覺得很有誠意，小卡代筆服務也超貼心，
+        說出了我想說卻說不好的話。
+      </p>
+      <div class="testimonial-meta">
+        <div class="testimonial-avatar">欣</div>
+        <div>
+          <div class="testimonial-name">郭小姐</div>
+          <div class="testimonial-occasion">彌月禮盒 · 台北</div>
+        </div>
+        <div class="testimonial-stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">
+        試吃申請很順利，寄來的試吃組口味和包裝都讓我很驚喜。
+        瑪德蓮的奶油香氣很濃郁，一點都不膩，
+        馬上就決定訂正式禮盒了，完全不後悔。
+      </p>
+      <div class="testimonial-meta">
+        <div class="testimonial-avatar">芸</div>
+        <div>
+          <div class="testimonial-name">林媽媽</div>
+          <div class="testimonial-occasion">試吃申請 · 台中</div>
+        </div>
+        <div class="testimonial-stars">★★★★★</div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-3">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">
+        母親節送給媽媽，她說是她收過最好看的禮盒。
+        光是開盒的過程就很有儀式感，
+        甜點本身也很精緻，不會太甜，是我們家人都喜歡的口味。
+      </p>
+      <div class="testimonial-meta">
+        <div class="testimonial-avatar">晴</div>
+        <div>
+          <div class="testimonial-name">陳小姐</div>
+          <div class="testimonial-occasion">節慶禮盒 · 高雄</div>
+        </div>
+        <div class="testimonial-stars">★★★★★</div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:48px;">
+    <a href="#" class="btn-ghost reveal">追蹤我們的 Instagram →</a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <span class="final-cta-eyebrow reveal">Ready to Begin</span>
+  <h2 class="final-cta-title reveal">有什麼值得慶祝的事，<br>正在等著你嗎？</h2>
+  <p class="final-cta-subtitle reveal">讓甜點禮物所替你把這份心意，包裝得剛剛好。</p>
+  <div class="final-cta-buttons reveal">
+    <a href="#" class="btn-gold">探索全系列禮盒</a>
+    <a href="#" class="btn-outline-light">私訊我們洽詢</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo-en">Sweetie Moment</span>
+      <span class="footer-logo-zh">甜點禮物所</span>
+      <p class="footer-tagline">
+        為每個值得記住的時刻，<br>
+        準備一份剛剛好的甜。
+      </p>
+      <div class="footer-social">
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">LINE</a>
+        <a href="#" class="social-link">FB</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">快速連結</div>
+      <ul class="footer-links">
+        <li><a href="#">彌月專區</a></li>
+        <li><a href="#">商品總覽</a></li>
+        <li><a href="#">品牌故事</a></li>
+        <li><a href="#">客製化服務</a></li>
+        <li><a href="#">最新消息</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">服務說明</div>
+      <ul class="footer-links">
+        <li><a href="#">彌月試吃申請</a></li>
+        <li><a href="#">訂購與配送說明</a></li>
+        <li><a href="#">常見問題 FAQ</a></li>
+        <li><a href="#">聯絡我們</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">聯絡方式</div>
+      <div class="footer-contact-item">LINE：@sweetiemoment</div>
+      <div class="footer-contact-item">IG：@sweetie.moment.tw</div>
+      <div class="footer-contact-item">服務時間<br>週一至週五 10:00–18:00</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">© 2025 甜點禮物所 Sweetie Moment. All rights reserved.</div>
+    <div class="footer-policy-links">
+      <a href="#">隱私政策</a>
+      <a href="#">退換貨說明</a>
+      <a href="#">使用條款</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="floating-cta" id="floatingCta">
+  <a href="#" class="floating-cta-btn">🎁 申請彌月試吃</a>
+</div>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Floating CTA
+  const floatingCta = document.getElementById('floatingCta');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > window.innerHeight * 0.5) {
+      floatingCta.classList.add('show');
+    } else {
+      floatingCta.classList.remove('show');
+    }
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
